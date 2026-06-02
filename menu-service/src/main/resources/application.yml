@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: menu-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/menu_db}
+    username: ${SPRING_DATASOURCE_USERNAME:menu_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:menu_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true

@@ -1,0 +1,20 @@
+services:
+  postgres-menu:
+    image: postgres:16
+    container_name: postgres-menu
+    environment:
+      POSTGRES_DB: menu_db
+      POSTGRES_USER: menu_user
+      POSTGRES_PASSWORD: menu_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-menu-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U menu_user -d menu_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-menu-data:
